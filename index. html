@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>دانا پلاس | همدلی</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --success: #059669;
+      --muted: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Vazirmatn, Tahoma, sans-serif; }
+    body {
+      background: linear-gradient(165deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    .container { max-width: 420px; margin: 0 auto; padding: 20px 16px 40px; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .lang-switch {
+      display: flex; justify-content: center; gap: 8px;
+      margin-bottom: 18px; animation: fadeUp 0.4s ease both;
+    }
+    .lang-btn {
+      padding: 6px 14px; border-radius: 20px;
+      border: 1.5px solid #cbd5e1; background: white;
+      font-size: 13px; cursor: pointer; color: #475569;
+    }
+    .lang-btn.active {
+      background: #0284c7; color: white; border-color: #0284c7;
+    }
+    header { text-align: center; margin-bottom: 18px; animation: fadeUp 0.45s ease both; }
+    .logo-badge {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-radius: 20px; display: grid; place-items: center;
+      margin: 0 auto 12px; color: white; font-size: 28px; font-weight: 800;
+      box-shadow: 0 10px 25px -6px rgba(2, 132, 199, 0.4);
+    }
+    .logo { font-size: 26px; font-weight: 800; }
+    .slogan { font-size: 14px; color: var(--primary); margin-top: 2px; }
+    .card {
+      background: white; border-radius: 20px; padding: 22px 18px;
+      margin-bottom: 14px; box-shadow: 0 8px 30px -10px rgba(15, 23, 42, 0.1);
+      border: 1px solid #e2e8f0; animation: fadeUp 0.5s ease both;
+    }
+    h1 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .highlight {
+      background: #e0f2fe; border-right: 3px solid #0ea5e9;
+      padding: 12px 14px; border-radius: 12px; font-size: 13px;
+      color: #0369a1; margin-bottom: 18px; line-height: 1.6;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .optional { font-weight: 400; color: #94a3b8; font-size: 12px; }
+    input {
+      width: 100%; padding: 13px 14px; border: 1.5px solid #e2e8f0;
+      border-radius: 12px; font-size: 15px; margin-bottom: 12px;
+      background: #f8fafc; outline: none; transition: 0.2s;
+    }
+    input:focus {
+      border-color: var(--primary); background: white;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    button[type="submit"] {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: white; font-size: 15px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.45);
+      transition: 0.15s; margin-top: 4px;
+    }
+    button[type="submit"]:active { transform: scale(0.98); }
+    button[type="submit"]:disabled { opacity: 0.65; cursor: not-allowed; }
+    .steps { list-style: none; }
+    .steps li { display: flex; gap: 10px; margin-bottom: 12px; font-size: 13.5px; color: #475569; }
+    .step-num {
+      min-width: 22px; height: 22px; background: #e0f2fe; color: var(--primary);
+      border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    }
+    .rules-list { font-size: 13px; color: #475569; }
+    .rules-list li { margin-bottom: 8px; }
+    .rules-note {
+      font-size: 12px; color: #94a3b8; text-align: center;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9;
+    }
+    .loading, .success {
+      display: none; text-align: center; padding: 16px 8px;
+      animation: fadeUp 0.35s ease both;
+    }
+    .success h2 { color: var(--success); font-size: 17px; margin-bottom: 8px; }
+    .success p { font-size: 13.5px; color: var(--muted); }
+    .creator { text-align: center; font-size: 12.5px; color: #94a3b8; margin-top: 8px; }
+    footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 16px; }
+    html[lang="en"] { direction: ltr; }
+    html[lang="en"] body { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('fa')" id="btn-fa">فارسی</button>
+      <button class="lang-btn" onclick="setLang('en')" id="btn-en">English</button>
+    </div>
+
+    <header>
+      <div class="logo-badge">+</div>
+      <div class="logo" id="txt-logo">دانا پلاس</div>
+      <div class="slogan" id="txt-slogan">همدلی</div>
+    </header>
+
+    <div class="card" id="registerCard">
+      <h1 id="txt-title">عضویت در دانا پلاس</h1>
+      <p class="desc" id="txt-desc">با عضویت می‌تونی امتیاز بگیری و سطح‌ات رو بالا ببری.</p>
+
+      <div class="highlight" id="txt-highlight">
+        در نسخه فعلی فقط امتیاز تعلق می‌گیرد. امکان تبدیل به پول پس از رسیدن به درآمد پایدار فعال خواهد شد.
+      </div>
+
+      <form id="registerForm" action="https://formspree.io/f/xvkaqanv" method="POST">
+        <label for="name" id="lbl-name">نام و نام خانوادگی</label>
+        <input type="text" name="name" id="name" placeholder="مثلاً: دانا ادیب" required />
+
+        <label for="phone" id="lbl-phone">شماره موبایل</label>
+        <input type="tel" name="phone" id="phone" placeholder="09121234567" required maxlength="11" inputmode="numeric" pattern="09[0-9]{9}" />
+
+        <label for="email" id="lbl-email">ایمیل <span class="optional" id="txt-optional">(اختیاری)</span></label>
+        <input type="email" name="email" id="email" placeholder="example@gmail.com" />
+
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <button type="submit" id="submitBtn">ثبت‌نام رایگان</button>
+      </form>
+
+      <div class="rules-note" id="txt-accept">با ثبت‌نام، قوانین دانا پلاس را می‌پذیرید.</div>
+    </div>
+
+    <div class="card">
+      <h2 id="txt-how">چطور کار می‌کند؟</h2>
+      <ul class="steps">
+        <li><div class="step-num">۱</div><div id="step1">ثبت‌نام رایگان انجام بده</div></li>
+        <li><div class="step-num">۲</div><div id="step2">با انجام فعالیت‌ها امتیاز جمع کن</div></li>
+        <li><div class="step-num">۳</div><div id="step3">سطح‌ات را بالا ببر</div></li>
+        <li><div class="step-num">۴</div><div id="step4">پس از درآمد پایدار، امکان تبدیل امتیاز فعال می‌شود</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 id="txt-rules">قوانین مهم</h2>
+      <ul class="rules-list">
+        <li id="rule1">ثبت‌نام کاملاً رایگان است.</li>
+        <li id="rule2">فعلاً فقط امتیاز تعلق می‌گیرد.</li>
+        <li id="rule3">امتیازها قابل انتقال نیستند.</li>
+        <li id="rule4">استفاده از چند حساب منجر به حذف می‌شود.</li>
+        <li id="rule5">امکان تبدیل امتیاز بعداً فعال خواهد شد.</li>
+      </ul>
+    </div>
+
+    <div class="card loading" id="loadingCard">
+      <p id="txt-loading">در حال ثبت اطلاعات...</p>
+    </div>
+
+    <div class="card success" id="successCard">
+      <h2 id="txt-success-title">ثبت‌نام با موفقیت انجام شد ✓</h2>
+      <p id="txt-success-msg">به جمع دانا پلاس خوش اومدی.</p>
+    </div>
+
+    <div class="creator" id="txt-creator">ساخته شده توسط دانا ادیب</div>
+    <footer>دانا پلاس — همدلی</footer>
+  </div>
+
+  <script>
+    const translations = {
+      fa: {
+        logo: "دانا پلاس", slogan: "همدلی",
+        title: "عضویت در دانا پلاس",
+        desc: "با عضویت می‌تونی امتیاز بگیری و سطح‌ات رو بالا ببری.",
+        highlight: "در نسخه فعلی فقط امتیاز تعلق می‌گیرد. امکان تبدیل به پول پس از رسیدن به درآمد پایدار فعال خواهد شد.",
+        name: "نام و نام خانوادگی", phone: "شماره موبایل",
+        email: "ایمیل", optional: "(اختیاری)",
+        submit: "ثبت‌نام رایگان", accept: "با ثبت‌نام، قوانین دانا پلاس را می‌پذیرید.",
+        how: "چطور کار می‌کند؟",
+        step1: "ثبت‌نام رایگان انجام بده", step2: "با انجام فعالیت‌ها امتیاز جمع کن",
+        step3: "سطح‌ات را بالا ببر", step4: "پس از درآمد پایدار، امکان تبدیل امتیاز فعال می‌شود",
+        rules: "قوانین مهم",
+        rule1: "ثبت‌نام کاملاً رایگان است.", rule2: "فعلاً فقط امتیاز تعلق می‌گیرد.",
+        rule3: "امتیازها قابل انتقال نیستند.", rule4: "استفاده از چند حساب منجر به حذف می‌شود.",
+        rule5: "امکان تبدیل امتیاز بعداً فعال خواهد شد.",
+        loading: "در حال ثبت اطلاعات...",
+        successTitle: "ثبت‌نام با موفقیت انجام شد ✓",
+        successMsg: "به جمع دانا پلاس خوش اومدی.",
+        creator: "ساخته شده توسط دانا ادیب"
+      },
+      en: {
+        logo: "Dana Plus", slogan: "Empathy",
+        title: "Join Dana Plus",
+        desc: "Sign up to earn points and level up.",
+        highlight: "In the current version you only earn points. Cash conversion will be enabled after sustainable revenue.",
+        name: "Full Name", phone: "Mobile Number",
+        email: "Email", optional: "(optional)",
+        submit: "Free Sign Up", accept: "By signing up, you agree to Dana Plus terms.",
+        how: "How it works?",
+        step1: "Sign up for free", step2: "Complete tasks and earn points",
+        step3: "Level up", step4: "Cash conversion unlocks after sustainable revenue",
+        rules: "Important Rules",
+        rule1: "Registration is completely free.", rule2: "Currently only points are awarded.",
+        rule3: "Points are non-transferable.", rule4: "Multiple accounts will be removed.",
+        rule5: "Point-to-cash conversion will be enabled later.",
+        loading: "Submitting...",
+        successTitle: "Successfully registered ✓",
+        successMsg: "Welcome to Dana Plus.",
+        creator: "Created by Dana Adib"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.getElementById('btn-fa').classList.toggle('active', lang === 'fa');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      const t = translations[lang];
+      document.getElementById('txt-logo').textContent = t.logo;
+      document.getElementById('txt-slogan').textContent = t.slogan;
+      document.getElementById('txt-title').textContent = t.title;
+      document.getElementById('txt-desc').textContent = t.desc;
+      document.getElementById('txt-highlight').textContent = t.highlight;
+      document.getElementById('lbl-name').textContent = t.name;
+      document.getElementById('lbl-phone').textContent = t.phone;
+      document.getElementById('lbl-email').innerHTML = t.email + ' <span class="optional">' + t.optional + '</span>';
+      document.getElementById('submitBtn').textContent = t.submit;
+      document.getElementById('txt-accept').textContent = t.accept;
+      document.getElementById('txt-how').textContent = t.how;
+      document.getElementById('step1').textContent = t.step1;
+      document.getElementById('step2').textContent = t.step2;
+      document.getElementById('step3').textContent = t.step3;
+      document.getElementById('step4').textContent = t.step4;
+      document.getElementById('txt-rules').textContent = t.rules;
+      document.getElementById('rule1').textContent = t.rule1;
+      document.getElementById('rule2').textContent = t.rule2;
+      document.getElementById('rule3').textContent = t.rule3;
+      document.getElementById('rule4').textContent = t.rule4;
+      document.getElementById('rule5').textContent = t.rule5;
+      document.getElementById('txt-loading').textContent = t.loading;
+      document.getElementById('txt-success-title').textContent = t.successTitle;
+      document.getElementById('txt-success-msg').textContent = t.successMsg;
+      document.getElementById('txt-creator').textContent = t.creator;
+    }
+
+    const form = document.getElementById('registerForm');
+    const registerCard = document.getElementById('registerCard');
+    const loadingCard = document.getElementById('loadingCard');
+    const successCard = document.getElementById('successCard');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const isFa = document.documentElement.lang === 'fa';
+
+      if (!name) {
+        alert(isFa ? 'لطفاً نام خود را وارد کنید.' : 'Please enter your name.');
+        return;
+      }
+      if (!/^09[0-9]{9}$/.test(phone)) {
+        alert(isFa ? 'شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.\nمثال: 09121234567' : 'Mobile number must be 11 digits and start with 09.');
+        document.getElementById('phone').focus();
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert(isFa ? 'فرمت ایمیل معتبر نیست.' : 'Please enter a valid email address.');
+        document.getElementById('email').focus();
+        return;
+      }
+
+      registerCard.style.display = 'none';
+      loadingCard.style.display = 'block';
+      submitBtn.disabled = true;
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          loadingCard.style.display = 'none';
+          successCard.style.display = 'block';
+        } else {
+          throw new Error('Error');
+        }
+      } catch (err) {
+        loadingCard.style.display = 'none';
+        registerCard.style.display = 'block';
+        submitBtn.disabled = false;
+        alert(isFa ? 'مشکلی پیش آمد. لطفاً دوباره تلاش کنید.' : 'Something went wrong. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
